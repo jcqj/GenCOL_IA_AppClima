@@ -1,98 +1,240 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import React, {
+    useEffect,
+    useState
+} from "react";
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import {
+    View,
+    Text,
+    TextInput,
+    TouchableOpacity,
+    ActivityIndicator,
+    StyleSheet,
+    ScrollView
+} from "react-native";
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+import { getWeather }
+    from "../services/weatherService";
+
 
 export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+    const [city, setCity] =
+        useState("Bogotá");
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+    const [weather, setWeather] =
+        useState<any>(null);
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
-  );
+    const [loading, setLoading] =
+        useState(false);
+
+    const [error, setError] =
+        useState("");
+
+
+    async function searchWeather() {
+
+        try {
+
+            setLoading(true);
+
+            setError("");
+
+            const data =
+                await getWeather(city);
+
+            setWeather(data);
+
+        } catch (err: any) {
+
+            setError(err.message);
+
+        } finally {
+
+            setLoading(false);
+        }
+    }
+
+
+    useEffect(() => {
+
+        searchWeather();
+
+    }, []);
+
+
+    return (
+
+        <ScrollView
+            contentContainerStyle={styles.container}
+        >
+
+            <Text style={styles.title}>
+                🌦️ Aplicación del Clima
+            </Text>
+
+            <TextInput
+                placeholder="Ingresa una ciudad"
+                value={city}
+                onChangeText={setCity}
+                style={styles.input}
+            />
+
+            <TouchableOpacity
+                style={styles.button}
+                onPress={searchWeather}
+            >
+
+                <Text style={styles.buttonText}>
+                    Consultar clima
+                </Text>
+
+            </TouchableOpacity>
+
+
+            {loading && (
+
+                <ActivityIndicator
+                    size="large"
+                    style={{ marginTop: 20 }}
+                />
+            )}
+
+
+            {error !== "" && (
+
+                <Text style={styles.error}>
+                    {error}
+                </Text>
+            )}
+
+
+            {weather && !loading && (
+
+                <View style={styles.card}>
+
+                    <Text style={styles.city}>
+                        {weather.city}
+                    </Text>
+
+                    <Text style={styles.text}>
+                        🌡️ Temperatura:
+                        {" "}
+                        {weather.temperature} °C
+                    </Text>
+
+                    <Text style={styles.text}>
+                        💧 Humedad:
+                        {" "}
+                        {weather.humidity}%
+                    </Text>
+
+                    <Text style={styles.text}>
+                        🌬️ Viento:
+                        {" "}
+                        {weather.windSpeed} km/h
+                    </Text>
+
+                    <Text style={styles.text}>
+                        ☁️ Clima:
+                        {" "}
+                        {weather.description}
+                    </Text>
+
+
+                    {weather.cached && (
+
+                        <Text style={styles.cached}>
+                            📦 Datos obtenidos desde caché
+                        </Text>
+                    )}
+
+
+                    {weather.offline && (
+
+                        <Text style={styles.offline}>
+                            📴 Modo offline
+                        </Text>
+                    )}
+
+                </View>
+            )}
+
+        </ScrollView>
+    );
 }
 
+
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
-  },
+
+    container: {
+        flexGrow: 1,
+        justifyContent: "center",
+        padding: 20,
+        backgroundColor: "#f2f2f2"
+    },
+
+    title: {
+        fontSize: 32,
+        fontWeight: "bold",
+        textAlign: "center",
+        marginBottom: 30
+    },
+
+    input: {
+        backgroundColor: "white",
+        padding: 15,
+        borderRadius: 10,
+        marginBottom: 15,
+        fontSize: 16
+    },
+
+    button: {
+        backgroundColor: "#007AFF",
+        padding: 15,
+        borderRadius: 10,
+        alignItems: "center"
+    },
+
+    buttonText: {
+        color: "white",
+        fontWeight: "bold",
+        fontSize: 16
+    },
+
+    card: {
+        backgroundColor: "white",
+        marginTop: 30,
+        padding: 20,
+        borderRadius: 15
+    },
+
+    city: {
+        fontSize: 28,
+        fontWeight: "bold",
+        marginBottom: 20
+    },
+
+    text: {
+        fontSize: 18,
+        marginBottom: 10
+    },
+
+    error: {
+        color: "red",
+        marginTop: 20,
+        textAlign: "center"
+    },
+
+    cached: {
+        color: "green",
+        marginTop: 15,
+        fontWeight: "bold"
+    },
+
+    offline: {
+        color: "orange",
+        marginTop: 10,
+        fontWeight: "bold"
+    }
 });
