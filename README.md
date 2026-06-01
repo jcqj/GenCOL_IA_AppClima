@@ -1,56 +1,315 @@
-# Welcome to your Expo app 👋
+# 🌦️ WeatherApp - Aplicación del Clima con Open-Meteo
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6-yellow)
+![React Native](https://img.shields.io/badge/React%20Native-0.7x-blue)
+![Expo](https://img.shields.io/badge/Expo-Latest-black)
+![Open-Meteo](https://img.shields.io/badge/API-OpenMeteo-green)
+![License](https://img.shields.io/badge/License-MIT-brightgreen)
 
-## Get started
+## 📋 Descripción
 
-1. Install dependencies
+WeatherApp es una aplicación móvil desarrollada con React Native y Expo que permite consultar información meteorológica en tiempo real utilizando la API de Open-Meteo.
 
-   ```bash
-   npm install
-   ```
+La aplicación recibe el nombre de una ciudad, obtiene sus coordenadas geográficas mediante la API de Geocodificación de Open-Meteo y posteriormente consulta las condiciones meteorológicas actuales para mostrar información relevante al usuario.
 
-2. Start the app
+Además, incorpora mecanismos de almacenamiento en caché y soporte para funcionamiento sin conexión, mejorando el rendimiento y la experiencia de uso.
 
-   ```bash
-   npx expo start
-   ```
+---
 
-In the output, you'll find options to open the app in a
+## ✨ Características
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+* 🔍 Búsqueda de ciudades por nombre.
+* 🌡️ Consulta de temperatura actual.
+* 💧 Visualización de humedad relativa.
+* 🌬️ Consulta de velocidad del viento.
+* ☁️ Interpretación de códigos meteorológicos.
+* 📦 Almacenamiento en caché con expiración.
+* 📴 Soporte para funcionamiento offline.
+* ⚠️ Manejo de errores y validación de entradas.
+* 🔄 Reutilización inteligente de datos almacenados.
+* 📱 Compatible con React Native y Expo.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+---
 
-## Get a fresh project
+## 🏗️ Arquitectura del Proyecto
 
-When you're ready, run:
-
-```bash
-npm run reset-project
+```text
+WeatherApp/
+│
+├── src/
+│   │
+│   ├── app/
+│   │   └── index.tsx
+│   │
+│   ├── services/
+│   │   └── weatherService.js
+│   │
+│   └── utils/
+│       └── cache.js
+│
+├── package.json
+├── app.json
+└── README.md
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Componentes principales
 
-### Other setup steps
+| Archivo             | Responsabilidad                  |
+| ------------------- | -------------------------------- |
+| `index.tsx`         | Interfaz principal de usuario    |
+| `weatherService.js` | Consultas a Open-Meteo           |
+| `cache.js`          | Gestión del almacenamiento local |
+| `AsyncStorage`      | Persistencia de datos            |
+| `NetInfo`           | Detección de conectividad        |
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+---
 
-## Learn more
+## 🚀 Tecnologías Utilizadas
 
-To learn more about developing your project with Expo, look at the following resources:
+* React Native
+* Expo
+* JavaScript (ES6+)
+* AsyncStorage
+* NetInfo
+* Open-Meteo Geocoding API
+* Open-Meteo Weather API
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+---
 
-## Join the community
+## 🌐 APIs Utilizadas
 
-Join our community of developers creating universal apps.
+### Geocoding API
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Obtiene las coordenadas geográficas de una ciudad.
+
+```http
+https://geocoding-api.open-meteo.com/v1/search
+```
+
+Ejemplo:
+
+```http
+https://geocoding-api.open-meteo.com/v1/search?name=Bogota&count=1
+```
+
+---
+
+### Weather API
+
+Obtiene información meteorológica utilizando coordenadas geográficas.
+
+```http
+https://api.open-meteo.com/v1/forecast
+```
+
+Ejemplo:
+
+```http
+https://api.open-meteo.com/v1/forecast?latitude=4.61&longitude=-74.08&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code
+```
+
+---
+
+## ⚙️ Instalación
+
+### 1. Clonar repositorio
+
+```bash
+git clone https://github.com/usuario/weatherapp.git
+```
+
+### 2. Entrar al proyecto
+
+```bash
+cd weatherapp
+```
+
+### 3. Instalar dependencias
+
+```bash
+npm install
+```
+
+### 4. Instalar dependencias adicionales
+
+```bash
+npm install @react-native-async-storage/async-storage
+npm install @react-native-community/netinfo
+```
+
+---
+
+## ▶️ Ejecución
+
+### Iniciar Expo
+
+```bash
+npx expo start
+```
+
+### Ejecutar en navegador
+
+```bash
+npx expo start --web
+```
+
+o presionar:
+
+```text
+w
+```
+
+desde la terminal de Expo.
+
+---
+
+## 📸 Capturas de Pantalla
+
+### Pantalla principal
+
+> Agregar captura aquí
+
+### Consulta meteorológica
+
+> Agregar captura aquí
+
+### Uso de caché
+
+> Agregar captura aquí
+
+### Funcionamiento offline
+
+> Agregar captura aquí
+
+### Manejo de errores
+
+> Agregar captura aquí
+
+---
+
+## 🧪 Casos de Prueba Considerados
+
+### Entradas válidas
+
+* Bogotá
+* Medellín
+* Madrid
+* Tokio
+* São Paulo
+
+### Entradas inválidas
+
+* CiudadInventada123
+* Cadena vacía
+* Espacios en blanco
+
+### Casos límite
+
+* Caracteres especiales
+* Nombres con acentos
+* Ciudades con nombres compuestos
+* Pérdida de conexión a internet
+* Caché expirado
+* Caché inexistente
+
+---
+
+## 📦 Sistema de Caché
+
+La aplicación implementa almacenamiento local mediante AsyncStorage.
+
+Características:
+
+* Tiempo de expiración configurable.
+* Recuperación rápida de consultas frecuentes.
+* Reducción de llamadas a la API.
+* Soporte para funcionamiento offline.
+* Eliminación automática de datos expirados.
+
+Flujo:
+
+```text
+Usuario
+   │
+   ▼
+¿Existe en caché?
+   │
+ ┌─┴─┐
+ │Sí │
+ └─┬─┘
+   ▼
+Mostrar datos
+
+   │No
+   ▼
+
+Consultar API
+   │
+Guardar caché
+   │
+Mostrar datos
+```
+
+---
+
+## 🔒 Seguridad y Buenas Prácticas
+
+Durante el desarrollo se implementaron las siguientes medidas:
+
+* Validación de entradas del usuario.
+* Manejo de excepciones mediante try/catch.
+* Verificación de respuestas HTTP.
+* Gestión de errores de conectividad.
+* Control de expiración del almacenamiento local.
+* Uso de funciones reutilizables y desacopladas.
+
+---
+
+## 🎯 Aprendizajes del Proyecto
+
+Este proyecto permitió fortalecer conocimientos en:
+
+* Consumo de APIs REST.
+* Manejo de JSON.
+* Programación asíncrona con async/await.
+* React Native.
+* Expo.
+* Persistencia local.
+* Arquitectura modular.
+* Manejo de errores.
+* Desarrollo asistido por IA.
+
+---
+
+## 🔮 Mejoras Futuras
+
+* Pronóstico de varios días.
+* Geolocalización automática.
+* Historial de búsquedas.
+* Temas claro/oscuro.
+* Gráficos meteorológicos.
+* Notificaciones climáticas.
+* Internacionalización.
+* Pruebas automatizadas.
+* Integración con GPS del dispositivo.
+
+---
+
+## 👨‍💻 Autor
+
+Desarrollado como proyecto académico para el aprendizaje de integración de APIs, desarrollo móvil y uso responsable de herramientas de Inteligencia Artificial en el proceso de desarrollo de software.
+
+---
+
+## 📄 Licencia
+
+Este proyecto se distribuye bajo la licencia MIT.
+
+```text
+MIT License
+
+Copyright (c) 2026
+
+Permission is hereby granted, free of charge,
+to any person obtaining a copy of this software...
+```
